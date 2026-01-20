@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Banking Interface</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            text-align: center;
+        }
+
+        .bank {
+            background: white;
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button.withdraw {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bank">
+        <h2>Bank Account</h2>
+
+        <p><b>Balance:</b> ₹<span id="balance">1000</span></p>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <button onclick="deposit()">Deposit</button>
+        <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <script>
+        let balance = 1000;
+
+        function deposit() {
+            let amount = document.getElementById("amount").value;
+            amount = Number(amount);
+
+            balance = balance + amount;
+            document.getElementById("balance").innerText = balance;
+
+            alert("Balance = Available amount + Deposit amount\nNew Balance: ₹" + balance);
+        }
+
+        function withdraw() {
+            let amount = document.getElementById("amount").value;
+            amount = Number(amount);
+
+            if (amount > balance) {
+                alert("Insufficient Balance!");
+            } else {
+                balance = balance - amount;
+                document.getElementById("balance").innerText = balance;
+                alert("Withdrawal Successful!\nRemaining Balance: ₹" + balance);
+            }
+        }
+    </script>
+
+</body>
+</html>
